@@ -76,9 +76,10 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-[#e54c32] mt-0.5" />
                 <span>
-                  Office #1, Overbay Apartments, OV1 Junction of Raphta & Church
-                  Road, Westlands,{" "}
-                    <span className="block">Nairobi, Kenya</span>
+                  Mwaka Estate, House 3431, Suna Close, Dagoretti Corner
+                  <span className="block">
+                    P.O. Box 3493 City Square 00200 Nairobi, Kenya
+                  </span>
                 </span>
               </li>
 

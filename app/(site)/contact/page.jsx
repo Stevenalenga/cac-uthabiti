@@ -44,9 +44,10 @@ export default function ContactPage() {
                     Office Address
                   </h4>
                   <p className="leading-relaxed">
-                    Office #1, Overbay Apartments, OV1 <br />
-                    Junction of Raphta & Church Road <br />
-                    Westlands, Nairobi
+                    Mwaka Estate, House 3431, Suna Close <br />
+                    Dagoretti Corner <br />
+                    P.O. Box 3493 City Square 00200 <br />
+                    Nairobi, Kenya
                   </p>
                 </div>
               </div>
