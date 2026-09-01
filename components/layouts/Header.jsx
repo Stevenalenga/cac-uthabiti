@@ -2,116 +2,132 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Get Involved", href: "#join" },
-  { name: "Technical Working Groups", href: "#twgs" },
+  { name: "About", href: "/#about" },
+  { name: "Get Involved", href: "/#join" },
+  { name: "TWGs", href: "/twgs" },
   { name: "Events", href: "/events" },
-  { name: "Blog", href: "/blog" },
+  { name: "Insights", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
-  const router = useRouter();
+  const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Detect scroll
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 120);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Handle nav clicks
-  const handleNavClick = (href) => {
-    if (href.startsWith("#")) {
-      // Anchor link
-      if (pathname !== "/") {
-        // Redirect to home with hash
-        router.push(`/${href}`);
-      } else {
-        // On homepage, smooth scroll
-        const el = document.querySelector(href);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    } else {
-      // Normal page navigation
-      router.push(href);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const handleHashClick = (e, href) => {
+    if (!href.includes("#")) return;
+    const [path, hash] = href.split("#");
+    const targetPath = path || "/";
+    if (pathname === targetPath || (targetPath === "/" && pathname === "/")) {
+      e.preventDefault();
+      const el = document.getElementById(hash);
+      if (el) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      setMenuOpen(false);
     }
-    setMenuOpen(false); // close mobile menu
   };
 
-  const isActive = (href) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname.startsWith(href);
+  const isActive = (href) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#")) return false;
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--brand)] focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <header
         className={`fixed top-0 z-50 w-full bg-white transition-all duration-300 ${
           scrolled ? "shadow-md" : ""
         }`}
       >
-        {/* Top banner */}
         <div
-          className={`bg-[#e54c32] text-center text-xs font-medium text-white transition-all duration-300 ${
+          className={`bg-[var(--brand)] text-center text-xs font-medium text-white transition-all duration-300 ${
             scrolled ? "h-0 overflow-hidden py-0" : "py-2"
           }`}
         >
           Accelerating quality, affordable childcare for all in Africa
         </div>
 
-        {/* Logo */}
         <div
           className={`flex justify-center transition-all duration-300 ${
-            scrolled ? "py-2" : "py-6"
+            scrolled ? "py-2" : "py-4"
           }`}
         >
-          <Image
-            src="/logos/cac-logos.png"
-            alt="Collaborative Action for Childcare"
-            width={300}
-            height={120}
-            className={`w-auto transition-all duration-300 ${
-              scrolled ? "h-10" : "h-16"
-            }`}
-            priority
-          />
+          <Link href="/" aria-label="Collaborative Action for Childcare home">
+            <Image
+              src="/logos/cac-logos.png"
+              alt="Collaborative Action for Childcare"
+              width={300}
+              height={120}
+              className={`w-auto transition-all duration-300 ${
+                scrolled ? "h-9" : "h-14"
+              }`}
+              priority
+            />
+          </Link>
         </div>
 
-        {/* Nav */}
-        <nav className="border-t border-black/10">
+        <nav className="border-t border-black/10" aria-label="Primary">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="flex h-14 items-center justify-center">
-              {/* Desktop nav */}
-              <ul className="hidden md:flex gap-8">
+            <div className="flex h-12 items-center justify-center md:h-14">
+              <ul className="hidden md:flex gap-7">
                 {navLinks.map((link) => (
                   <li key={link.name}>
-                    <button
-                      onClick={() => handleNavClick(link.href)}
+                    <Link
+                      href={link.href}
+                      onClick={(e) => handleHashClick(e, link.href)}
                       className={`text-sm font-medium transition ${
                         isActive(link.href)
-                          ? "text-[#e54c32]"
-                          : "text-black/70 hover:text-[#e54c32]"
+                          ? "text-[var(--brand)]"
+                          : "text-black/70 hover:text-[var(--brand)]"
                       }`}
                     >
                       {link.name}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
 
-              {/* Mobile menu button */}
               <button
-                className="ml-auto md:hidden text-black/70"
+                type="button"
+                className="ml-auto text-black/70 md:hidden"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMenuOpen(true)}
               >
                 <Menu className="h-6 w-6" />
@@ -121,39 +137,69 @@ export default function Header() {
         </nav>
       </header>
 
-      {/* Spacer for fixed header */}
-      <div className="h-[220px] md:h-[240px]" />
+      <div
+        className={`transition-all duration-300 ${
+          scrolled ? "h-[120px] md:h-[128px]" : "h-[168px] md:h-[180px]"
+        }`}
+        aria-hidden="true"
+      />
 
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50">
-          <div className="absolute right-0 top-0 h-full w-72 bg-white p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">Menu</span>
-              <button onClick={() => setMenuOpen(false)}>
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="fixed inset-0 z-50 bg-black/50"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
+            onClick={() => setMenuOpen(false)}
+          >
+            <motion.div
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
+              className="absolute right-0 top-0 h-full w-72 bg-white p-6 shadow-xl"
+              initial={reduceMotion ? false : { x: "100%" }}
+              animate={{ x: 0 }}
+              exit={reduceMotion ? undefined : { x: "100%" }}
+              transition={{ type: "tween", duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-semibold">Menu</span>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
-            <ul className="mt-8 space-y-4">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className={`block text-sm font-medium w-full text-left cursor-default ${
-                      isActive(link.href)
-                        ? "text-[#e54c32] font-semibold cursor-pointer"
-                        : "text-black/70 hover:text-[#e54c32] cursor-pointer"
-                    }`}
-                  >
-                    {link.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
+              <ul className="mt-8 space-y-4">
+                {navLinks.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      onClick={(e) => {
+                        handleHashClick(e, link.href);
+                        setMenuOpen(false);
+                      }}
+                      className={`block text-sm font-medium ${
+                        isActive(link.href)
+                          ? "font-semibold text-[var(--brand)]"
+                          : "text-black/70 hover:text-[var(--brand)]"
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

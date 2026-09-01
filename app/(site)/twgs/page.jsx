@@ -1,81 +1,68 @@
-"use client";
-
+import Link from "next/link";
 import { Users, Scale, HeartPulse, Accessibility } from "lucide-react";
+import PageHero from "@/components/layouts/PageHero";
+import { twgs } from "@/lib/content/twgs";
 
-const twgs = [
-  {
-    title: "Women in Childcare TWG",
-    description:
-      "Focused on advancing dignified childcare work, strengthening women-led childcare enterprises, and promoting gender-responsive childcare systems.",
-    icon: Users,
-  },
-  {
-    title: "Special Needs and Inclusion TWG",
-    description:
-      "Dedicated to ensuring inclusive childcare systems that respond to the needs of children with disabilities and other marginalized groups.",
-    icon: Accessibility,
-  },
-  {
-    title: "Childcare Legal, Policy and Regulatory Reforms TWG",
-    description:
-      "Works with policymakers and sector actors to strengthen legal, policy, and regulatory frameworks governing childcare provision.",
-    icon: Scale,
-  },
-  {
-    title: "Maternal & Child Health Promotion TWG",
-    description:
-      "Promotes integrated approaches linking childcare, maternal health, early childhood development, and nurturing care practices.",
-    icon: HeartPulse,
-  },
-];
+const iconMap = {
+  Users,
+  Accessibility,
+  Scale,
+  HeartPulse,
+};
+
+export const metadata = {
+  title: "Technical Working Groups",
+  description:
+    "Thematic Technical Working Groups that bring together expertise, lived experience, and institutional knowledge to drive coordinated action across the childcare ecosystem.",
+  alternates: { canonical: "/twgs" },
+};
 
 export default function TechnicalWorkingGroupsPage() {
   return (
-    <main className="bg-white text-[rgba(0,0,0,.7)]">
-      {/* ================= HERO ================= */}
-      <section className="bg-[#e54c32] py-20">
-        <div className="max-w-6xl mx-auto px-6 text-center text-white">
-          <h1 className="text-3xl md:text-4xl font-semibold mb-4">
-            Technical Working Groups
-          </h1>
-          <p className="max-w-3xl mx-auto text-white/90 text-lg leading-relaxed">
-            The Collaborative Action for Childcare advances its work through
-            thematic Technical Working Groups that bring together expertise,
-            lived experience, and institutional knowledge to drive coordinated
-            action across the childcare ecosystem.
-          </p>
-        </div>
-      </section>
+    <main id="main-content" className="bg-white text-[var(--muted)]">
+      <PageHero
+        title="Technical Working Groups"
+        description="The Collaborative Action for Childcare advances its work through thematic Technical Working Groups that bring together expertise, lived experience, and institutional knowledge to drive coordinated action across the childcare ecosystem."
+      />
 
-      {/* ================= TWG GRID ================= */}
       <section className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid sm:grid-cols-2 gap-10">
-            {twgs.map((twg, index) => {
-              const Icon = twg.icon;
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-10 sm:grid-cols-2">
+            {twgs.map((twg) => {
+              const Icon = iconMap[twg.icon] || Users;
               return (
-                <div
-                  key={index}
-                  className="border rounded-2xl p-8 hover:shadow-lg transition"
+                <Link
+                  key={twg.slug}
+                  href={`/twgs/${twg.slug}`}
+                  className="rounded-2xl border p-8 transition hover:border-[var(--brand)] hover:shadow-lg"
                 >
-                  <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[#e54c32]/10 text-[#e54c32]">
-                    <Icon className="w-6 h-6" />
+                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--brand)]/10 text-[var(--brand)]">
+                    <Icon className="h-6 w-6" />
                   </div>
-
-                  <h2 className="text-xl font-semibold text-black mb-4">
+                  <h2 className="mb-4 text-xl font-semibold text-black">
                     {twg.title}
                   </h2>
-
-                  <p className="leading-relaxed mb-6">
-                    {twg.description}
-                  </p>
-
-                  <span className="text-sm font-medium text-[#e54c32]">
+                  <p className="mb-6 leading-relaxed">{twg.description}</p>
+                  <span className="text-sm font-medium text-[var(--brand)]">
                     Learn more →
                   </span>
-                </div>
+                </Link>
               );
             })}
+          </div>
+
+          <div className="mt-16 rounded-2xl bg-[var(--brand)] px-8 py-10 text-center text-white">
+            <h2 className="text-2xl font-semibold">Join a Working Group</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-white/90">
+              Bring your expertise into a TWG and help design coordinated
+              interventions for quality, affordable childcare.
+            </p>
+            <Link
+              href="/contact?intent=twg"
+              className="mt-6 inline-flex rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[var(--brand)]"
+            >
+              Express interest
+            </Link>
           </div>
         </div>
       </section>
