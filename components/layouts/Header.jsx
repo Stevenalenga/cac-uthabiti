@@ -5,16 +5,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { twgs } from "@/lib/content/twgs";
+
+const workLinks = [
+  ...twgs.map((twg) => ({ name: twg.shortTitle, href: `/twgs/${twg.slug}` })),
+  { name: "All working groups", href: "/twgs" },
+];
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/#about" },
-  { name: "Get Involved", href: "/#join" },
-  { name: "TWGs", href: "/twgs" },
-  { name: "Events", href: "/events" },
+  { name: "About CAC", href: "/#about" },
+  { name: "Our Work", href: "/twgs", children: workLinks },
   { name: "Insights", href: "/blog" },
-  { name: "Contact", href: "/contact" },
+  { name: "Events", href: "/events" },
+  { name: "Get Involved", href: "/#join" },
+  { name: "Partner With Us", href: "/contact?intent=partner" },
 ];
 
 export default function Header() {
@@ -22,9 +27,10 @@ export default function Header() {
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -56,7 +62,7 @@ export default function Header() {
 
   const isActive = (href) => {
     if (href === "/") return pathname === "/";
-    if (href.startsWith("/#")) return false;
+    if (href.startsWith("/#") || href.includes("?")) return false;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -70,79 +76,100 @@ export default function Header() {
       </a>
 
       <header
-        className={`fixed top-0 z-50 w-full bg-white transition-all duration-300 ${
-          scrolled ? "shadow-md" : ""
+        className={`fixed top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? "shadow-sm" : ""
         }`}
       >
-        <div
-          className={`bg-[var(--brand)] text-center text-xs font-medium text-white transition-all duration-300 ${
-            scrolled ? "h-0 overflow-hidden py-0" : "py-2"
-          }`}
-        >
-          Accelerating quality, affordable childcare for all in Africa
-        </div>
-
-        <div
-          className={`flex justify-center transition-all duration-300 ${
-            scrolled ? "py-2" : "py-4"
-          }`}
-        >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
           <Link href="/" aria-label="Collaborative Action for Childcare home">
             <Image
               src="/logos/cac-logos.png"
               alt="Collaborative Action for Childcare"
-              width={300}
-              height={120}
-              className={`w-auto transition-all duration-300 ${
-                scrolled ? "h-9" : "h-14"
-              }`}
+              width={220}
+              height={80}
+              className="h-10 w-auto"
               priority
             />
           </Link>
-        </div>
 
-        <nav className="border-t border-black/10" aria-label="Primary">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="flex h-12 items-center justify-center md:h-14">
-              <ul className="hidden md:flex gap-7">
-                {navLinks.map((link) => (
-                  <li key={link.name}>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            <ul className="flex items-center gap-1">
+              {navLinks.map((link) => (
+                <li
+                  key={link.name}
+                  className="relative"
+                  onMouseEnter={() => link.children && setOpenDropdown(link.name)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                >
+                  {link.children ? (
+                    <>
+                      <Link
+                        href={link.href}
+                        onClick={(e) => handleHashClick(e, link.href)}
+                        className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${
+                          isActive(link.href)
+                            ? "text-[var(--brand)]"
+                            : "text-[var(--charcoal)]/75 hover:text-[var(--brand)]"
+                        }`}
+                      >
+                        {link.name}
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </Link>
+                      {openDropdown === link.name && (
+                        <ul className="absolute left-0 top-full z-20 min-w-56 rounded-2xl border border-black/8 bg-white py-2 shadow-lg">
+                          {link.children.map((child) => (
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                className="block px-4 py-2 text-sm text-[var(--charcoal)]/80 hover:bg-[var(--cream)] hover:text-[var(--brand)]"
+                              >
+                                {child.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
                     <Link
                       href={link.href}
                       onClick={(e) => handleHashClick(e, link.href)}
-                      className={`text-sm font-medium transition ${
+                      className={`rounded-full px-3 py-2 text-sm font-medium transition ${
                         isActive(link.href)
                           ? "text-[var(--brand)]"
-                          : "text-black/70 hover:text-[var(--brand)]"
+                          : "text-[var(--charcoal)]/75 hover:text-[var(--brand)]"
                       }`}
                     >
                       {link.name}
                     </Link>
-                  </li>
-                ))}
-              </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-              <button
-                type="button"
-                className="ml-auto text-black/70 md:hidden"
-                aria-expanded={menuOpen}
-                aria-controls="mobile-menu"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                onClick={() => setMenuOpen(true)}
-              >
-                <Menu className="h-6 w-6" />
-              </button>
-            </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/contact?intent=join"
+              className="hidden rounded-full bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] sm:inline-flex"
+            >
+              Join CAC
+            </Link>
+            <button
+              type="button"
+              className="text-[var(--charcoal)] lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu className="h-6 w-6" />
+            </button>
           </div>
-        </nav>
+        </div>
       </header>
 
-      <div
-        className={`transition-all duration-300 ${
-          scrolled ? "h-[120px] md:h-[128px]" : "h-[168px] md:h-[180px]"
-        }`}
-        aria-hidden="true"
-      />
+      <div className="h-[64px]" aria-hidden="true" />
 
       <AnimatePresence>
         {menuOpen && (
@@ -158,7 +185,7 @@ export default function Header() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
-              className="absolute right-0 top-0 h-full w-72 bg-white p-6 shadow-xl"
+              className="absolute right-0 top-0 h-full w-80 overflow-y-auto bg-white p-6 shadow-xl"
               initial={reduceMotion ? false : { x: "100%" }}
               animate={{ x: 0 }}
               exit={reduceMotion ? undefined : { x: "100%" }}
@@ -176,7 +203,7 @@ export default function Header() {
                 </button>
               </div>
 
-              <ul className="mt-8 space-y-4">
+              <ul className="mt-8 space-y-2">
                 {navLinks.map((link) => (
                   <li key={link.name}>
                     <Link
@@ -185,17 +212,40 @@ export default function Header() {
                         handleHashClick(e, link.href);
                         setMenuOpen(false);
                       }}
-                      className={`block text-sm font-medium ${
+                      className={`block py-2 text-sm font-medium ${
                         isActive(link.href)
                           ? "font-semibold text-[var(--brand)]"
-                          : "text-black/70 hover:text-[var(--brand)]"
+                          : "text-[var(--charcoal)]/80"
                       }`}
                     >
                       {link.name}
                     </Link>
+                    {link.children && (
+                      <ul className="mb-3 ml-3 space-y-1 border-l border-black/10 pl-3">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="block py-1.5 text-sm text-[var(--charcoal)]/70"
+                            >
+                              {child.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
+
+              <Link
+                href="/contact?intent=join"
+                onClick={() => setMenuOpen(false)}
+                className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white"
+              >
+                Join the Collaborative
+              </Link>
             </motion.div>
           </motion.div>
         )}

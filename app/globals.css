@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f3ee;
+  --foreground: #1c1917;
   --brand: #e54c32;
   --brand-hover: #d9432a;
-  --ink: rgba(0, 0, 0, 0.8);
-  --muted: rgba(0, 0, 0, 0.7);
+  --ink: #1c1917;
+  --muted: rgba(28, 25, 23, 0.7);
+  --cream: #f7f3ee;
+  --cream-deep: #efe8df;
+  --charcoal: #1c1917;
 }
 
 @theme inline {

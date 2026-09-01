@@ -3,52 +3,64 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/content/site";
 
-const quickLinks = [
-  { name: "Home", href: "/" },
+const cacLinks = [
   { name: "About", href: "/#about" },
-  { name: "Get Involved", href: "/#join" },
-  { name: "Technical Working Groups", href: "/twgs" },
+  { name: "Our Work", href: "/twgs" },
   { name: "Events", href: "/events" },
   { name: "Insights", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
+  const whatsappHref = `https://wa.me/${siteConfig.phone.replace(/\D/g, "")}`;
+
   return (
-    <footer className="bg-black/90 text-white">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-3">
+    <footer className="bg-[var(--charcoal)] text-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Let&apos;s build Africa&apos;s childcare future — together.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-white/75">
+            Join a growing ecosystem of people and organisations working toward
+            quality, affordable childcare for all.
+          </p>
+          <Link
+            href="/contact?intent=join"
+            className="mt-8 inline-flex rounded-full bg-[var(--brand)] px-7 py-3 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)]"
+          >
+            Join the Collaborative
+          </Link>
+        </div>
+
+        <div className="mt-16 grid gap-12 border-t border-white/10 pt-12 md:grid-cols-3">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center rounded-full bg-white px-6 py-3"
+              className="inline-flex items-center rounded-full bg-white px-5 py-2.5"
             >
               <Image
                 src={siteConfig.logoPath}
                 alt={siteConfig.name}
                 width={160}
                 height={60}
-                className="h-10 w-auto"
+                className="h-9 w-auto"
               />
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-white/80">
-              The Collaborative Action for Childcare is a Pan-African platform
-              advancing coordinated action towards quality, affordable
-              childcare for all.
+            <p className="mt-4 text-sm leading-relaxed text-white/70">
+              A Uthabiti Africa initiative. CAC is a Pan-African platform for
+              cooperation, co-creation, and learning.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
-              Quick Links
+            <h3 className="text-sm font-semibold uppercase tracking-wide">
+              CAC
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/80">
-              {quickLinks.map((link) => (
+            <ul className="mt-4 space-y-3 text-sm text-white/75">
+              {cacLinks.map((link) => (
                 <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="hover:text-[var(--brand)]"
-                  >
+                  <Link href={link.href} className="hover:text-[var(--brand)]">
                     {link.name}
                   </Link>
                 </li>
@@ -57,11 +69,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-white">
-              Contact Us
+            <h3 className="text-sm font-semibold uppercase tracking-wide">
+              Connect
             </h3>
-
-            <ul className="mt-4 space-y-4 text-sm text-white/80">
+            <ul className="mt-4 space-y-4 text-sm text-white/75">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-[var(--brand)]" />
                 <span>
@@ -71,17 +82,12 @@ export default function Footer() {
                   </span>
                 </span>
               </li>
-
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-[var(--brand)]" />
-                <a
-                  href={`tel:${siteConfig.phone}`}
-                  className="hover:text-white"
-                >
+                <a href={`tel:${siteConfig.phone}`} className="hover:text-white">
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
-
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-[var(--brand)]" />
                 <a
@@ -91,21 +97,53 @@ export default function Footer() {
                   {siteConfig.email}
                 </a>
               </li>
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[var(--brand)]"
+                >
+                  WhatsApp
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="my-10 border-t border-white/10" />
-
-        <div className="flex flex-col items-center justify-between gap-4 text-xs text-white/60 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/55 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
           <p>
-            Powered by{" "}
-            <span className="font-medium text-white/80">
+            A{" "}
+            <a
+              href="https://uthabitiafrica.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/80 hover:text-[var(--brand)]"
+            >
               {siteConfig.hostedBy}
-            </span>
+            </a>{" "}
+            initiative
+            {" · "}
+            <a
+              href="https://uthabitiafrica.org/platforms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/80 hover:text-[var(--brand)]"
+            >
+              Platforms
+            </a>
+            {" · "}
+            <a
+              href="https://mamaplus.co.ke/join-network"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/80 hover:text-[var(--brand)]"
+            >
+              Join Caregiver Network
+            </a>
           </p>
         </div>
       </div>
