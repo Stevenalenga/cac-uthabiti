@@ -1,7 +1,7 @@
 import Image from "next/image";
 import FadeIn from "@/components/motion/FadeIn";
 import AfricaMap from "@/components/home/AfricaMap";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 const countries = ["Kenya", "Uganda", "Ghana", "Malawi", "Ethiopia", "Africa"];
 
@@ -31,13 +31,14 @@ export default function PanAfrican() {
             <p className="mt-6 text-sm font-semibold tracking-wide text-[var(--charcoal)]">
               {countries.join(" · ")}
             </p>
-            <div className="mt-8 overflow-hidden rounded-[1.75rem]">
+            <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-[1.75rem] bg-[var(--cream)]">
               <Image
                 src={photos.convening.src}
                 alt={photos.convening.alt}
-                width={900}
-                height={560}
-                className="h-56 w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                style={photoPosition(photos.convening)}
               />
             </div>
           </FadeIn>

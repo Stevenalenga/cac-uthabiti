@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 export default function Hero() {
   return (
@@ -44,34 +44,37 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-xl px-4 sm:px-8">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] shadow-xl sm:aspect-[5/5]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[2.25rem] bg-[var(--cream-deep)] shadow-xl">
             <Image
               src={photos.network.src}
               alt={photos.network.alt}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 540px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={photoPosition(photos.network)}
             />
           </div>
 
-          <div className="absolute -left-3 bottom-10 hidden h-36 w-28 overflow-hidden rounded-3xl border-4 border-[var(--cream)] shadow-lg sm:block md:-left-8 md:h-44 md:w-36">
+          <div className="absolute -left-3 bottom-8 hidden h-40 w-36 overflow-hidden rounded-3xl border-4 border-[var(--cream)] bg-[var(--cream-deep)] shadow-lg sm:block md:-left-8 md:h-44 md:w-40">
             <Image
               src={photos.partners.src}
               alt={photos.partners.alt}
               fill
-              sizes="160px"
+              sizes="180px"
               className="object-cover"
+              style={photoPosition(photos.partners)}
             />
           </div>
 
-          <div className="absolute -right-2 top-8 hidden h-32 w-24 overflow-hidden rounded-3xl border-4 border-[var(--cream)] shadow-lg sm:block md:-right-6 md:h-40 md:w-32">
+          <div className="absolute -right-2 top-6 hidden h-36 w-32 overflow-hidden rounded-3xl border-4 border-[var(--cream)] bg-[var(--cream-deep)] shadow-lg sm:block md:-right-6 md:h-40 md:w-36">
             <Image
               src={photos.champions.src}
               alt={photos.champions.alt}
               fill
-              sizes="140px"
+              sizes="160px"
               className="object-cover"
+              style={photoPosition(photos.champions)}
             />
           </div>
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import FadeIn from "@/components/motion/FadeIn";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 const steps = [
   {
@@ -31,13 +31,14 @@ export default function Journey() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <FadeIn>
-            <div className="relative overflow-hidden rounded-[2rem]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] bg-[var(--cream-deep)]">
               <Image
                 src={photos.celebration.src}
                 alt={photos.celebration.alt}
-                width={900}
-                height={700}
-                className="h-80 w-full object-cover md:h-[28rem]"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                style={photoPosition(photos.celebration)}
               />
             </div>
           </FadeIn>

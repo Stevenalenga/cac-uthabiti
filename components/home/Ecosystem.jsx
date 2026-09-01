@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import FadeIn from "@/components/motion/FadeIn";
 import { siteConfig } from "@/lib/content/site";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 const actors = [
   {
@@ -68,13 +68,14 @@ export default function Ecosystem() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden rounded-[2rem]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] bg-[var(--cream-deep)]">
               <Image
                 src={photos.outreach.src}
                 alt={photos.outreach.alt}
-                width={900}
-                height={700}
-                className="h-80 w-full object-cover md:h-[26rem]"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                style={photoPosition(photos.outreach)}
               />
             </div>
           </FadeIn>

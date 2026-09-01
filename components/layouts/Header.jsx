@@ -30,7 +30,7 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 80);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -80,96 +80,113 @@ export default function Header() {
           scrolled ? "shadow-sm" : ""
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+        <div
+          className={`flex justify-center transition-all duration-300 ${
+            scrolled ? "py-2" : "py-4"
+          }`}
+        >
           <Link href="/" aria-label="Collaborative Action for Childcare home">
             <Image
               src="/logos/cac-logos.png"
               alt="Collaborative Action for Childcare"
-              width={220}
-              height={80}
-              className="h-10 w-auto"
+              width={300}
+              height={120}
+              className={`w-auto transition-all duration-300 ${
+                scrolled ? "h-10" : "h-16 md:h-[4.5rem]"
+              }`}
               priority
             />
           </Link>
+        </div>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            <ul className="flex items-center gap-1">
-              {navLinks.map((link) => (
-                <li
-                  key={link.name}
-                  className="relative"
-                  onMouseEnter={() => link.children && setOpenDropdown(link.name)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  {link.children ? (
-                    <>
+        <nav className="border-t border-black/10" aria-label="Primary">
+          <div className="relative mx-auto max-w-7xl px-6">
+            <div className="flex h-12 items-center justify-center md:h-14">
+              <ul className="hidden items-center gap-1 lg:flex">
+                {navLinks.map((link) => (
+                  <li
+                    key={link.name}
+                    className="relative"
+                    onMouseEnter={() =>
+                      link.children && setOpenDropdown(link.name)
+                    }
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    {link.children ? (
+                      <>
+                        <Link
+                          href={link.href}
+                          onClick={(e) => handleHashClick(e, link.href)}
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${
+                            isActive(link.href)
+                              ? "text-[var(--brand)]"
+                              : "text-[var(--charcoal)]/75 hover:text-[var(--brand)]"
+                          }`}
+                        >
+                          {link.name}
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        </Link>
+                        {openDropdown === link.name && (
+                          <ul className="absolute left-1/2 top-full z-20 min-w-56 -translate-x-1/2 rounded-2xl border border-black/8 bg-white py-2 shadow-lg">
+                            {link.children.map((child) => (
+                              <li key={child.href}>
+                                <Link
+                                  href={child.href}
+                                  className="block px-4 py-2 text-sm text-[var(--charcoal)]/80 hover:bg-[var(--cream)] hover:text-[var(--brand)]"
+                                >
+                                  {child.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    ) : (
                       <Link
                         href={link.href}
                         onClick={(e) => handleHashClick(e, link.href)}
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition ${
+                        className={`rounded-full px-3 py-2 text-sm font-medium transition ${
                           isActive(link.href)
                             ? "text-[var(--brand)]"
                             : "text-[var(--charcoal)]/75 hover:text-[var(--brand)]"
                         }`}
                       >
                         {link.name}
-                        <ChevronDown className="h-3.5 w-3.5" />
                       </Link>
-                      {openDropdown === link.name && (
-                        <ul className="absolute left-0 top-full z-20 min-w-56 rounded-2xl border border-black/8 bg-white py-2 shadow-lg">
-                          {link.children.map((child) => (
-                            <li key={child.href}>
-                              <Link
-                                href={child.href}
-                                className="block px-4 py-2 text-sm text-[var(--charcoal)]/80 hover:bg-[var(--cream)] hover:text-[var(--brand)]"
-                              >
-                                {child.name}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      onClick={(e) => handleHashClick(e, link.href)}
-                      className={`rounded-full px-3 py-2 text-sm font-medium transition ${
-                        isActive(link.href)
-                          ? "text-[var(--brand)]"
-                          : "text-[var(--charcoal)]/75 hover:text-[var(--brand)]"
-                      }`}
-                    >
-                      {link.name}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
+                    )}
+                  </li>
+                ))}
+              </ul>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact?intent=join"
-              className="hidden rounded-full bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] sm:inline-flex"
-            >
-              Join CAC
-            </Link>
-            <button
-              type="button"
-              className="text-[var(--charcoal)] lg:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen(true)}
-            >
-              <Menu className="h-6 w-6" />
-            </button>
+              <div className="absolute right-6 flex items-center gap-3">
+                <Link
+                  href="/contact?intent=join"
+                  className="hidden rounded-full bg-[var(--brand)] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)] sm:inline-flex"
+                >
+                  Join CAC
+                </Link>
+                <button
+                  type="button"
+                  className="text-[var(--charcoal)] lg:hidden"
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
+                  aria-label={menuOpen ? "Close menu" : "Open menu"}
+                  onClick={() => setMenuOpen(true)}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
+        </nav>
       </header>
 
-      <div className="h-[64px]" aria-hidden="true" />
+      <div
+        className={`transition-all duration-300 ${
+          scrolled ? "h-[108px] md:h-[116px]" : "h-[148px] md:h-[164px]"
+        }`}
+        aria-hidden="true"
+      />
 
       <AnimatePresence>
         {menuOpen && (

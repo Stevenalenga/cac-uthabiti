@@ -1,6 +1,6 @@
 import Image from "next/image";
 import FadeIn from "@/components/motion/FadeIn";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 const stats = [
   { value: "4", label: "Technical working groups" },
@@ -18,7 +18,8 @@ export default function StatsBar() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-25"
+          className="object-cover opacity-25"
+          style={photoPosition(photos.convening)}
         />
       </div>
       <div className="relative mx-auto max-w-7xl px-6 py-14 md:py-16">

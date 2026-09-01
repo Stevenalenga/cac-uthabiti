@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/motion/FadeIn";
 import { twgs } from "@/lib/content/twgs";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 const twgPhotos = {
   "women-in-childcare": photos.network,
@@ -49,13 +49,14 @@ export default function WorkingGroups() {
                   href={`/twgs/${twg.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
-                  <div className="relative h-52 overflow-hidden">
+                  <div className="relative aspect-[3/2] overflow-hidden bg-[var(--cream-deep)]">
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className="object-cover"
+                      style={photoPosition(photo)}
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">

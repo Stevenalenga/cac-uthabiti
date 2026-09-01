@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/motion/FadeIn";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 
 export default function JoinBand() {
   return (
@@ -11,7 +11,8 @@ export default function JoinBand() {
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover"
+        style={photoPosition(photos.convening)}
       />
       <div className="absolute inset-0 bg-[var(--charcoal)]/75" />
 

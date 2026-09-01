@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/motion/FadeIn";
-import { photos } from "@/lib/content/photos";
+import { photos, photoPosition } from "@/lib/content/photos";
 import { getUpcomingEvents } from "@/lib/content/events";
 
 export default function FeaturedEvent() {
@@ -26,13 +26,14 @@ export default function FeaturedEvent() {
 
         <FadeIn delay={0.08}>
           <article className="mt-10 overflow-hidden rounded-[2rem] bg-[var(--charcoal)] lg:grid lg:grid-cols-2">
-            <div className="relative h-72 lg:h-auto lg:min-h-[28rem]">
+            <div className="relative aspect-[3/2] bg-[var(--cream-deep)]">
               <Image
                 src={photos.partners.src}
                 alt={photos.partners.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
+                style={photoPosition(photos.partners)}
               />
             </div>
             <div className="flex flex-col justify-center p-8 md:p-12">
