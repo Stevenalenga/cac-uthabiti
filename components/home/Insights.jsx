@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/motion/FadeIn";
 import { posts } from "@/lib/content/posts";
+import SectionCta from "@/components/ui/SectionCta";
 
 export default function Insights() {
   const latest = posts.slice(0, 3);
@@ -56,6 +57,14 @@ export default function Insights() {
               </Link>
             </FadeIn>
           ))}
+        </div>
+
+        <div className="mt-14">
+          <SectionCta
+            heading="Share learning with the Collaborative"
+            text="Have evidence, practice notes or questions from your work? We welcome researchers, practitioners and partners who want to contribute to the childcare systems agenda."
+            label="Get involved →"
+          />
         </div>
       </div>
     </section>

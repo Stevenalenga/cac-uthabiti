@@ -1,25 +1,23 @@
 import Hero from "@/components/home/Hero";
-import StatsBar from "@/components/home/StatsBar";
 import Ecosystem from "@/components/home/Ecosystem";
 import WorkingGroups from "@/components/home/WorkingGroups";
-import Journey from "@/components/home/Journey";
-import PanAfrican from "@/components/home/PanAfrican";
 import FeaturedEvent from "@/components/home/FeaturedEvent";
 import Insights from "@/components/home/Insights";
-import JoinBand from "@/components/home/JoinBand";
+import ContributeBand from "@/components/ui/ContributeBand";
 
 export default function HomePage() {
   return (
     <main id="main-content" className="bg-[var(--cream)]">
       <Hero />
-      <StatsBar />
       <Ecosystem />
       <WorkingGroups />
-      <Journey />
-      <PanAfrican />
+      <section className="bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <ContributeBand />
+        </div>
+      </section>
       <FeaturedEvent />
       <Insights />
-      <JoinBand />
     </main>
   );
 }

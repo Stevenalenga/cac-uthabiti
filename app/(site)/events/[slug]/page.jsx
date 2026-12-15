@@ -134,10 +134,13 @@ export default async function EventDetailPage({ params }) {
           </p>
           <EventBody body={event.body} />
 
-          {event.status === "Upcoming" ? (
+          {event.status === "Upcoming" || event.externalUrl ? (
             <div className="mt-14 rounded-2xl border border-black/10 p-8">
               <h2 className="text-xl font-semibold text-black">
-                {event.ctaHeading || "Interested in attending?"}
+                {event.ctaHeading ||
+                  (event.status === "Upcoming"
+                    ? "Interested in attending?"
+                    : "Learn more")}
               </h2>
               <p className="mt-3 leading-relaxed">{ctaBlurb}</p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -158,14 +161,12 @@ export default async function EventDetailPage({ params }) {
                     {ctaLabel}
                   </Link>
                 )}
-                {event.externalUrl ? (
-                  <Link
-                    href={`/contact?intent=${ctaIntent}`}
-                    className="inline-flex rounded-lg border border-black/15 px-5 py-2.5 text-sm font-semibold text-black/80 hover:border-[var(--brand)] hover:text-[var(--brand)]"
-                  >
-                    Contact the Secretariat
-                  </Link>
-                ) : null}
+                <Link
+                  href={`/contact?intent=${ctaIntent}`}
+                  className="inline-flex rounded-lg border border-black/15 px-5 py-2.5 text-sm font-semibold text-black/80 hover:border-[var(--brand)] hover:text-[var(--brand)]"
+                >
+                  Contact the Secretariat
+                </Link>
               </div>
             </div>
           ) : null}

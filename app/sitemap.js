@@ -7,7 +7,7 @@ export default function sitemap() {
   const siteUrl = getSiteUrl();
   const lastModified = new Date();
 
-  const staticRoutes = ["", "/blog", "/events", "/twgs", "/contact"].map(
+  const staticRoutes = ["", "/about", "/blog", "/events", "/twgs", "/contact"].map(
     (path) => ({
       url: `${siteUrl}${path || "/"}`,
       lastModified,

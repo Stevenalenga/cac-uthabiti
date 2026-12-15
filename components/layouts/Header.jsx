@@ -14,11 +14,11 @@ const workLinks = [
 ];
 
 const navLinks = [
-  { name: "About CAC", href: "/#about" },
+  { name: "About CAC", href: "/about" },
   { name: "Our Work", href: "/twgs", children: workLinks },
   { name: "Insights", href: "/blog" },
   { name: "Events", href: "/events" },
-  { name: "Get Involved", href: "/#join" },
+  { name: "Get Involved", href: "/contact?intent=join" },
   { name: "Partner With Us", href: "/contact?intent=partner" },
 ];
 

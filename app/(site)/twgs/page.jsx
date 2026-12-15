@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Users, Scale, HeartPulse, Accessibility } from "lucide-react";
 import PageHero from "@/components/layouts/PageHero";
+import ContributeBand from "@/components/ui/ContributeBand";
 import { twgs } from "@/lib/content/twgs";
 
 const iconMap = {
@@ -51,18 +52,8 @@ export default function TechnicalWorkingGroupsPage() {
             })}
           </div>
 
-          <div className="mt-16 rounded-2xl bg-[var(--brand)] px-8 py-10 text-center text-white">
-            <h2 className="text-2xl font-semibold">Join a Working Group</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-white/90">
-              Bring your expertise into a TWG and help design coordinated
-              interventions for quality, affordable childcare.
-            </p>
-            <Link
-              href="/contact?intent=twg"
-              className="mt-6 inline-flex rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[var(--brand)]"
-            >
-              Express interest
-            </Link>
+          <div className="mt-16">
+            <ContributeBand />
           </div>
         </div>
       </section>

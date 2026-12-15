@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Landmark,
   Users,
@@ -8,7 +9,6 @@ import {
   Building2,
 } from "lucide-react";
 import FadeIn from "@/components/motion/FadeIn";
-import { siteConfig } from "@/lib/content/site";
 import { photos, photoPosition } from "@/lib/content/photos";
 
 const actors = [
@@ -19,8 +19,8 @@ const actors = [
   },
   {
     icon: Users,
-    name: "Childcare Workers",
-    text: "Professionalisation & dignity",
+    name: "Practitioners",
+    text: "Care work & professionalisation",
   },
   {
     icon: Handshake,
@@ -39,7 +39,7 @@ const actors = [
   },
   {
     icon: Building2,
-    name: "Private Sector",
+    name: "Businesses",
     text: "Innovation & workplace childcare",
   },
 ];
@@ -51,20 +51,33 @@ export default function Ecosystem() {
         <div className="grid items-center gap-14 lg:grid-cols-2">
           <FadeIn>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">
-              The care ecosystem
+              The childcare ecosystem
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--charcoal)] sm:text-4xl">
-              Everyone has a role in building better childcare.
+              Building better childcare systems takes all of us.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              {siteConfig.mission}
+              Quality, affordable childcare depends on a connected ecosystem in
+              which governments, practitioners, researchers, funders, businesses
+              and communities each have a role to play. Together, we can create
+              systems that enable children to thrive, support childcare workers
+              to flourish, and make quality childcare accessible and affordable
+              for families.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
-              We convene actors, align priorities through Technical Working
-              Groups, share evidence openly, and support reforms that keep
-              children at the centre—without inventing competition where
-              collaboration should lead.
+              CAC brings these actors together to build shared priorities,
+              strengthen collaboration through Technical Working Groups,
+              generate and share evidence, and advance policies and reforms that
+              put children at the centre. We believe lasting change happens when
+              the ecosystem works together, aligning efforts and building on
+              each other&apos;s strengths.
             </p>
+            <Link
+              href="/contact?intent=join"
+              className="mt-6 inline-flex text-sm font-semibold text-[var(--brand)] hover:underline"
+            >
+              Get involved →
+            </Link>
           </FadeIn>
 
           <FadeIn delay={0.1}>
@@ -103,13 +116,6 @@ export default function Ecosystem() {
             );
           })}
         </div>
-
-        <FadeIn>
-          <p className="mt-8 text-center text-sm font-medium text-[var(--charcoal)]">
-            CAC sits at the centre—connecting people, ideas and resources for
-            collective action.
-          </p>
-        </FadeIn>
       </div>
     </section>
   );

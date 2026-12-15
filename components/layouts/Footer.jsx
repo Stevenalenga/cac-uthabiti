@@ -4,7 +4,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/content/site";
 
 const cacLinks = [
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/about" },
   { name: "Our Work", href: "/twgs" },
   { name: "Events", href: "/events" },
   { name: "Insights", href: "/blog" },

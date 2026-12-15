@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/motion/FadeIn";
 import { photos, photoPosition } from "@/lib/content/photos";
-import { getUpcomingEvents } from "@/lib/content/events";
+import { getFeaturedEvent } from "@/lib/content/events";
 
 export default function FeaturedEvent() {
-  const event = getUpcomingEvents()[0];
+  const event = getFeaturedEvent();
 
   if (!event) return null;
 
@@ -28,8 +28,8 @@ export default function FeaturedEvent() {
           <article className="mt-10 overflow-hidden rounded-[2rem] bg-[var(--charcoal)] lg:grid lg:grid-cols-2">
             <div className="relative aspect-[3/2] bg-[var(--cream-deep)]">
               <Image
-                src={photos.partners.src}
-                alt={photos.partners.alt}
+                src={event.image}
+                alt={event.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -47,15 +47,23 @@ export default function FeaturedEvent() {
               <p className="mt-5 text-base leading-relaxed text-white/80">
                 {event.excerpt}
               </p>
-              <Link
-                href={href}
-                {...(isExternal
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="mt-8 inline-flex w-fit items-center justify-center rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)]"
-              >
-                {event.ctaLabel || "Register"} →
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href={href}
+                  {...(isExternal
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="inline-flex w-fit items-center justify-center rounded-full bg-[var(--brand)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--brand-hover)]"
+                >
+                  {event.ctaLabel || "Register"} →
+                </Link>
+                <Link
+                  href="/contact?intent=join"
+                  className="inline-flex w-fit items-center justify-center rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  Get involved
+                </Link>
+              </div>
             </div>
           </article>
         </FadeIn>

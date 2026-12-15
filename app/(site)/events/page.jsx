@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MapPin, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, ArrowRight, ExternalLink } from "lucide-react";
 import PageHero from "@/components/layouts/PageHero";
+import ContributeBand from "@/components/ui/ContributeBand";
 import {
   getPastEvents,
   getUpcomingEvents,
@@ -21,7 +22,7 @@ function EventRow({ event, reverse = false }) {
         reverse ? "md:[&>*:first-child]:order-2" : ""
       }`}
     >
-      <div className="relative h-64 w-full overflow-hidden rounded-2xl shadow-lg md:h-80">
+      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl bg-[var(--cream-deep)] shadow-lg">
         <Image
           src={event.image}
           alt={event.title}
@@ -53,13 +54,26 @@ function EventRow({ event, reverse = false }) {
             {event.location}
           </span>
         </div>
-        <Link
-          href={`/events/${event.slug}`}
-          className="inline-flex items-center gap-2 font-medium text-[var(--brand)] hover:underline"
-        >
-          View details
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href={`/events/${event.slug}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--brand)] hover:underline"
+          >
+            View details
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          {event.externalUrl ? (
+            <a
+              href={event.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-black/70 hover:text-[var(--brand)]"
+            >
+              {event.ctaLabel || "View on ACF website"}
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );
@@ -105,6 +119,8 @@ export default function EventsPage() {
               </div>
             </div>
           ) : null}
+
+          <ContributeBand />
         </div>
       </section>
     </main>
