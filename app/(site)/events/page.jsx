@@ -4,6 +4,7 @@ import { Calendar, MapPin, ArrowRight, ExternalLink } from "lucide-react";
 import PageHero from "@/components/layouts/PageHero";
 import ContributeBand from "@/components/ui/ContributeBand";
 import {
+  getEventStatus,
   getPastEvents,
   getUpcomingEvents,
 } from "@/lib/content/events";
@@ -16,6 +17,8 @@ export const metadata = {
 };
 
 function EventRow({ event, reverse = false }) {
+  const status = getEventStatus(event);
+
   return (
     <article
       className={`grid items-center gap-10 md:grid-cols-2 ${
@@ -35,12 +38,12 @@ function EventRow({ event, reverse = false }) {
       <div>
         <span
           className={`mb-3 inline-block rounded-full px-3 py-1 text-xs font-medium ${
-            event.status === "Upcoming"
+            status === "Upcoming"
               ? "bg-[var(--brand)]/10 text-[var(--brand)]"
               : "bg-black/5 text-black/60"
           }`}
         >
-          {event.status}
+          {status}
         </span>
         <h3 className="mb-4 text-2xl font-semibold text-black">{event.title}</h3>
         <p className="mb-6 leading-relaxed">{event.excerpt}</p>
@@ -92,18 +95,20 @@ export default function EventsPage() {
 
       <section className="py-24">
         <div className="mx-auto max-w-6xl space-y-20 px-6">
-          <div>
-            <h2 className="mb-10 text-xl font-semibold text-black">Upcoming</h2>
-            <div className="space-y-16">
-              {upcoming.map((event, index) => (
-                <EventRow
-                  key={event.slug}
-                  event={event}
-                  reverse={index % 2 === 1}
-                />
-              ))}
+          {upcoming.length > 0 ? (
+            <div>
+              <h2 className="mb-10 text-xl font-semibold text-black">Upcoming</h2>
+              <div className="space-y-16">
+                {upcoming.map((event, index) => (
+                  <EventRow
+                    key={event.slug}
+                    event={event}
+                    reverse={index % 2 === 1}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
 
           {past.length > 0 ? (
             <div>

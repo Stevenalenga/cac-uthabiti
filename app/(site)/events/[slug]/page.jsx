@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, MapPin } from "lucide-react";
-import { getAllEventSlugs, getEventBySlug } from "@/lib/content/events";
+import {
+  getAllEventSlugs,
+  getEventBySlug,
+  getEventStatus,
+} from "@/lib/content/events";
 
 export function generateStaticParams() {
   return getAllEventSlugs().map((slug) => ({ slug }));
@@ -76,6 +80,7 @@ export default async function EventDetailPage({ params }) {
   const event = getEventBySlug(slug);
   if (!event) notFound();
 
+  const status = getEventStatus(event);
   const ctaIntent = event.ctaIntent || "other";
   const ctaLabel = event.ctaLabel || "Contact the Secretariat";
   const ctaBlurb =
@@ -105,12 +110,12 @@ export default async function EventDetailPage({ params }) {
             </Link>
             <span
               className={`mb-3 inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                event.status === "Upcoming"
+                status === "Upcoming"
                   ? "bg-white/20 text-white"
                   : "bg-white/10 text-white/80"
               }`}
             >
-              {event.status}
+              {status}
             </span>
             <h1 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
               {event.title}
@@ -134,11 +139,11 @@ export default async function EventDetailPage({ params }) {
           </p>
           <EventBody body={event.body} />
 
-          {event.status === "Upcoming" || event.externalUrl ? (
+          {status === "Upcoming" || event.externalUrl ? (
             <div className="mt-14 rounded-2xl border border-black/10 p-8">
               <h2 className="text-xl font-semibold text-black">
                 {event.ctaHeading ||
-                  (event.status === "Upcoming"
+                  (status === "Upcoming"
                     ? "Interested in attending?"
                     : "Learn more")}
               </h2>
